@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Node / Angular ###
+node_modules/
+.angular/
+angularclient/node_modules/
+angularclient/.angular/
