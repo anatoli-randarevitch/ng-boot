@@ -12,12 +12,12 @@ public class UserController {
 
     private final UserRepository userRepository;
 
-    @GetMapping("/users")
+    @GetMapping("/api/users")
     public List<User> getUsers() {
         return (List<User>) userRepository.findAll();
     }
 
-    @PostMapping("/users")
+    @PostMapping("/api/users")
     void addUser(@RequestBody User user) {
         userRepository.save(user);
     }
