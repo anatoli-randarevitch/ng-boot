@@ -1,22 +1,47 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { User } from '../model/user';
-import { Observable } from 'rxjs';
+import { Apollo, gql } from 'apollo-angular';
+import { Observable, map } from 'rxjs';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class UserService {
 
-  private usersUrl: string;
-
-  constructor(private http: HttpClient) {
-    this.usersUrl = '/api/users';
+  constructor(private apollo: Apollo) {
   }
 
-  public findAll(): Observable<User[]> {
-    return this.http.get<User[]>(this.usersUrl);
+  findAll(): Observable<any[]> {
+    return this.apollo.query<any>({
+      fetchPolicy: 'no-cache',
+      query: gql`
+        query {
+          users {
+            id
+            name
+            email
+          }
+        }
+      `
+    }).pipe(
+      map(result => result.data.users)
+    );
   }
 
-  public save(user: User) {
-    return this.http.post<User>(this.usersUrl, user);
+  save(user: any): Observable<any> {
+    return this.apollo.mutate({
+      mutation: gql`
+        mutation($name: String!, $email: String!) {
+          addUser(name: $name, email: $email) {
+            id
+            name
+            email
+          }
+        }
+      `,
+      variables: {
+        name: user.name,
+        email: user.email
+      }
+    });
   }
 }

@@ -16,12 +16,15 @@ export class UserFormComponent {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private userService: UserService) {
+    private userService: UserService
+  ) {
     this.user = new User();
   }
 
   onSubmit() {
-    this.userService.save(this.user).subscribe(result => this.gotoUserList());
+    this.userService.save(this.user).subscribe(() => {
+      this.gotoUserList();
+    });
   }
 
   gotoUserList() {

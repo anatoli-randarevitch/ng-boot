@@ -10,14 +10,19 @@ import { UserService } from '../service/user-service';
 })
 export class UserListComponent implements OnInit {
 
-  users!: User[];
+  users: User[] = [];
 
   constructor(private userService: UserService) {
   }
 
   ngOnInit() {
+    this.loadUsers();
+  }
+
+  loadUsers() {
     this.userService.findAll().subscribe(data => {
-      this.users = data;
+      console.log('USERS LOADED:', data);
+      this.users = [...data];
     });
   }
 }
